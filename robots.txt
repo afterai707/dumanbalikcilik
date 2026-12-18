@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Alan adınız netleşince aşağıdaki adresi güncelleyin:
+Sitemap: https://dumanbalikcilik.com.tr/sitemap.xml
