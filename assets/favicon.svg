@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A6FD1"/>
+      <stop offset="100%" stop-color="#0B2D59"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <!-- Fish Body -->
+  <path d="M13 28C19 18 32 15 43 21C46.5 23 49 25.5 51.5 28C49 30.5 46.5 33 43 35C32 41 19 38 13 28Z" fill="#FFFFFF"/>
+  <!-- Tail -->
+  <path d="M48 28L56 20V36L48 28Z" fill="#FFFFFF"/>
+  <!-- Dorsal Fin -->
+  <path d="M28 17.5L34 12L37 18.5Z" fill="#CFE7FF"/>
+  <!-- Fish Eye -->
+  <circle cx="22.5" cy="26.5" r="2.6" fill="#0B2D59"/>
+  <!-- Sea Waves -->
+  <path d="M10 47C15 43.5 20 43.5 25 47C30 50.5 35 50.5 40 47C45 43.5 50 43.5 54 47" stroke="#8AC7FF" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+</svg>
