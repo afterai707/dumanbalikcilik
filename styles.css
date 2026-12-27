@@ -784,34 +784,6 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
   transition: fill 0.32s ease;
 }
 
-/* Mevsim Rehberi → SSS geçişindeki katmanlı, hafifçe salınan dalga */
-.wave-divider--flow {
-  z-index: 1;
-  overflow: hidden;
-}
-
-.wave-divider--flow svg {
-  width: 110%;
-  height: 74px;
-  margin-left: -5%;
-  animation: waveSway 11s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.wave-divider--flow .wave-divider__back {
-  fill: var(--surface-light);
-  opacity: 0.28;
-}
-
-.wave-divider--flow .wave-divider__front {
-  fill: var(--surface-light);
-}
-
-@keyframes waveSway {
-  from { transform: translateX(-2.2%); }
-  to { transform: translateX(2.2%); }
-}
-
 /* Sections */
 .section {
   padding-block: 5.5rem;
@@ -827,19 +799,8 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
 }
 
 .section--navy {
-  position: relative;
-  overflow: hidden;
   background: linear-gradient(155deg, #0d2e59 0%, #061830 100%);
   color: var(--white);
-}
-
-.section.section--navy {
-  padding-bottom: 8.25rem;
-}
-
-.section--navy > .container {
-  position: relative;
-  z-index: 2;
 }
 
 .section-header {
@@ -2112,67 +2073,6 @@ html[data-theme="dark"] .map-showcase__frame iframe {
   text-align: center;
 }
 
-.lightbox__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  max-width: 100%;
-}
-
-.lightbox__counter {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--sky-accent);
-  padding: 0.18rem 0.7rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(140, 200, 255, 0.3);
-  background: rgba(7, 23, 44, 0.72);
-}
-
-.lightbox__counter:empty {
-  display: none;
-}
-
-.lightbox__nav {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(13, 46, 89, 0.84);
-  color: var(--white);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-md);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
-}
-
-.lightbox__nav[hidden] {
-  display: none;
-}
-
-.lightbox__nav:hover {
-  background: var(--brass);
-  border-color: rgba(255, 255, 255, 0.55);
-  transform: translateY(-50%) scale(1.06);
-}
-
-.lightbox__nav--prev {
-  left: clamp(0.65rem, 3vw, 2.25rem);
-}
-
-.lightbox__nav--next {
-  right: clamp(0.65rem, 3vw, 2.25rem);
-}
-
 /* Reveal Animation */
 [data-reveal] {
   opacity: 0;
@@ -2200,9 +2100,6 @@ html[data-theme="dark"] .map-showcase__frame iframe {
     display: none;
   }
   .hero__img {
-    animation: none;
-  }
-  .wave-divider--flow svg {
     animation: none;
   }
 }
@@ -2304,46 +2201,8 @@ textarea:focus-visible {
     width: calc(100% - 1.75rem);
   }
 
-  .header__inner {
-    gap: 0.5rem;
-  }
-
-  .brand {
-    gap: 0.5rem;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .brand__mark {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-  }
-
-  .brand__mark svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .brand__text {
-    min-width: 0;
-  }
-
   .brand__name {
-    font-size: 1.12rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-  }
-
-  .brand__sub {
-    display: none;
-  }
-
-  .header__actions {
-    gap: 0.4rem;
+    font-size: 1.3rem;
   }
 
   .theme-toggle__label {
@@ -2351,16 +2210,7 @@ textarea:focus-visible {
   }
 
   .theme-toggle {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .hamburger {
-    width: 38px;
-    height: 38px;
-    padding: 0 8px;
+    padding: 0 0.65rem;
   }
 
   .top-bar__divider {
@@ -2371,20 +2221,12 @@ textarea:focus-visible {
     padding-block: 3.6rem;
   }
 
-  .section.section--navy {
-    padding-bottom: 6.6rem;
-  }
-
-  .wave-divider--flow svg {
-    height: 58px;
-  }
-
   .hero {
     padding-block: 3.5rem 4.5rem;
   }
 
   .hero__title {
-    font-size: clamp(1.95rem, 8.3vw, 3.2rem);
+    font-size: clamp(2.25rem, 8vw, 3.2rem);
   }
 
   .hero__actions .btn,
@@ -2457,15 +2299,288 @@ textarea:focus-visible {
     flex: 1;
     justify-content: center;
   }
+}
 
-  .lightbox__nav {
-    width: 42px;
-    height: 42px;
+/* ==========================================================================
+   Magic UI Signature Effects (Pure CSS + Zero Dependencies)
+   - Animated Shiny Text / Pill
+   - Aurora Animated Gradient Text
+   - Border Beam (Rotating Conic Light Beam)
+   - Magic Card Cursor Spotlight (--mx, --my)
+   - Infinite Smooth Marquee
+   ========================================================================== */
+
+@property --magic-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* 1. Animated Shiny Pill Badge */
+.magic-pill {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(84, 174, 255, 0.22);
+}
+
+.magic-pill__shimmer {
+  background: linear-gradient(
+    110deg,
+    #bfe1ff 25%,
+    #ffffff 48%,
+    #7ec0ff 60%,
+    #bfe1ff 78%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: magicShimmerText 4.5s linear infinite;
+}
+
+@keyframes magicShimmerText {
+  0% { background-position: 200% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* 2. Aurora Animated Gradient Text */
+.magic-aurora-text {
+  background: linear-gradient(
+    95deg,
+    #7ec0ff 0%,
+    #ffffff 28%,
+    #52a8ff 56%,
+    #b8e1ff 82%,
+    #7ec0ff 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: magicAuroraFlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 18px rgba(82, 168, 255, 0.24));
+}
+
+@keyframes magicAuroraFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 3. Magic UI Border Beam */
+.magic-beam-card {
+  position: relative;
+}
+
+.magic-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  pointer-events: none;
+  z-index: 4;
+  background: conic-gradient(
+    from var(--magic-angle),
+    transparent 0deg,
+    transparent 285deg,
+    rgba(92, 179, 255, 0.55) 325deg,
+    #ffffff 348deg,
+    rgba(92, 179, 255, 0.85) 358deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: magicBeamSpin 5.5s linear infinite;
+}
+
+@keyframes magicBeamSpin {
+  to {
+    --magic-angle: 360deg;
   }
 }
 
-@media (max-width: 350px) {
-  .brand__mark {
-    display: none;
+/* 4. Magic UI Cursor Spotlight on Cards */
+.fish-card,
+.fresh-card,
+.value-card,
+.contact-card,
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.fish-card::before,
+.fresh-card::before,
+.value-card::before,
+.contact-card::before,
+.gallery-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(64, 158, 255, 0.16),
+    transparent 68%
+  );
+}
+
+html[data-theme="dark"] .fish-card::before,
+html[data-theme="dark"] .fresh-card::before,
+html[data-theme="dark"] .value-card::before,
+html[data-theme="dark"] .contact-card::before,
+html[data-theme="dark"] .gallery-card::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(126, 196, 255, 0.22),
+    transparent 70%
+  );
+}
+
+/* Subtle glowing border ring around cursor on hover */
+.fish-card::after,
+.fresh-card::after,
+.value-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    250px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(64, 162, 255, 0.72),
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* 5. Magic UI Infinite Marquee */
+.magic-marquee {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #092142 0%, #0f386e 50%, #092142 100%);
+  border-top: 1px solid rgba(140, 200, 255, 0.18);
+  border-bottom: 1px solid rgba(140, 200, 255, 0.18);
+  padding-block: 0.78rem;
+  user-select: none;
+}
+
+.magic-marquee::before,
+.magic-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.magic-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #092142 0%, transparent 100%);
+}
+
+.magic-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #092142 0%, transparent 100%);
+}
+
+.magic-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: magicMarqueeScroll 34s linear infinite;
+}
+
+.magic-marquee:hover .magic-marquee__track {
+  animation-play-state: paused;
+}
+
+.magic-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.magic-marquee__item {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.magic-marquee__dot {
+  color: #7ec0ff;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+@keyframes magicMarqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 6. Subtle Coastal Dot Pattern on Cream Sections */
+.section--cream {
+  background-image: radial-gradient(rgba(19, 92, 179, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-theme="dark"] .section--cream {
+  background-image: radial-gradient(rgba(140, 200, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 7. Pulsing Glow Ring on Floating Call Button */
+.floating-btn--call {
+  position: relative;
+  animation: magicCallPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes magicCallPulse {
+  0%, 100% {
+    box-shadow: 0 10px 28px rgba(19, 92, 179, 0.38), 0 0 0 0 rgba(43, 130, 232, 0.45);
+  }
+  65% {
+    box-shadow: 0 12px 32px rgba(19, 92, 179, 0.48), 0 0 0 10px rgba(43, 130, 232, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-pill__shimmer,
+  .magic-aurora-text,
+  .magic-border-beam,
+  .magic-marquee__track,
+  .floating-btn--call {
+    animation: none;
+  }
+  .magic-pill__shimmer,
+  .magic-aurora-text {
+    color: var(--sky-accent);
+    -webkit-text-fill-color: var(--sky-accent);
+    background: none;
   }
 }
