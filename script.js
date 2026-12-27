@@ -312,69 +312,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Gallery & Fish Card Image Lightbox (ileri / geri gezinme destekli)
+  // Gallery & Fish Card Image Lightbox
   const lightbox = document.getElementById("lightbox");
-  const lightboxContent = document.getElementById("lightboxContent");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
-  const lightboxCounter = document.getElementById("lightboxCounter");
   const lightboxClose = document.getElementById("lightboxClose");
   const lightboxBackdrop = document.getElementById("lightboxBackdrop");
-  const lightboxPrev = document.getElementById("lightboxPrev");
-  const lightboxNext = document.getElementById("lightboxNext");
   const galleryCards = document.querySelectorAll(".gallery-card");
   const fishCardMedias = document.querySelectorAll(".fish-card__media[data-lightbox-src]");
 
   let lastFocusedElement = null;
-  let lightboxItems = [];
-  let lightboxIndex = 0;
-  let touchStartX = 0;
-  let touchStartY = 0;
 
-  function toLightboxItem(el, srcAttr, captionAttr) {
-    const img = el.querySelector("img");
-    return {
-      src: el.getAttribute(srcAttr) || (img ? img.getAttribute("src") : ""),
-      alt: img ? img.alt : "",
-      caption: el.getAttribute(captionAttr) || ""
-    };
-  }
-
-  const galleryLightboxItems = Array.from(galleryCards).map((card) =>
-    toLightboxItem(card, "data-src", "data-caption")
-  );
-  const fishLightboxItems = Array.from(fishCardMedias).map((media) =>
-    toLightboxItem(media, "data-lightbox-src", "data-lightbox-caption")
-  );
-
-  function renderLightboxItem() {
-    const item = lightboxItems[lightboxIndex];
-    if (!item || !lightboxImg || !lightboxCaption) return;
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.alt || item.caption || "";
-    lightboxCaption.textContent = item.caption || "";
-    const hasMultiple = lightboxItems.length > 1;
-    if (lightboxPrev) lightboxPrev.hidden = !hasMultiple;
-    if (lightboxNext) lightboxNext.hidden = !hasMultiple;
-    if (lightboxCounter) {
-      lightboxCounter.textContent = hasMultiple
-        ? `${lightboxIndex + 1} / ${lightboxItems.length}`
-        : "";
-    }
-  }
-
-  function showLightboxStep(step) {
-    if (lightboxItems.length < 2) return;
-    lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
-    renderLightboxItem();
-  }
-
-  function openLightbox(items, startIndex) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxItems = Array.isArray(items) ? items : [];
-    lightboxIndex = Math.max(0, Math.min(startIndex || 0, lightboxItems.length - 1));
+  function openLightbox(src, alt, caption) {
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
     lastFocusedElement = document.activeElement;
-    renderLightboxItem();
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || caption || "";
+    lightboxCaption.textContent = caption || "";
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     if (lightboxClose) lightboxClose.focus();
@@ -391,8 +345,15 @@ document.addEventListener("DOMContentLoaded", () => {
     lastFocusedElement = null;
   }
 
-  galleryCards.forEach((card, index) => {
-    const trigger = () => openLightbox(galleryLightboxItems, index);
+  galleryCards.forEach((card) => {
+    const img = card.querySelector("img");
+    const trigger = () => {
+      openLightbox(
+        card.dataset.src || (img ? img.src : ""),
+        img ? img.alt : "",
+        card.dataset.caption || ""
+      );
+    };
     card.addEventListener("click", trigger);
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -402,8 +363,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  fishCardMedias.forEach((media, index) => {
-    const trigger = () => openLightbox(fishLightboxItems, index);
+  fishCardMedias.forEach((media) => {
+    const img = media.querySelector("img");
+    const trigger = () => {
+      openLightbox(
+        media.dataset.lightboxSrc || (img ? img.src : ""),
+        img ? img.alt : "",
+        media.dataset.lightboxCaption || ""
+      );
+    };
     media.addEventListener("click", trigger);
     media.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -413,55 +381,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (lightboxPrev) lightboxPrev.addEventListener("click", () => showLightboxStep(-1));
-  if (lightboxNext) lightboxNext.addEventListener("click", () => showLightboxStep(1));
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightbox);
-
-  // Mobilde parmakla kaydırarak önceki / sonraki fotoğrafa geçiş
-  if (lightboxContent) {
-    lightboxContent.addEventListener(
-      "touchstart",
-      (event) => {
-        if (event.touches.length !== 1) return;
-        touchStartX = event.touches[0].clientX;
-        touchStartY = event.touches[0].clientY;
-      },
-      { passive: true }
-    );
-    lightboxContent.addEventListener(
-      "touchend",
-      (event) => {
-        if (!event.changedTouches || event.changedTouches.length !== 1) return;
-        const dx = event.changedTouches[0].clientX - touchStartX;
-        const dy = event.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          showLightboxStep(dx < 0 ? 1 : -1);
-        }
-      },
-      { passive: true }
-    );
-  }
-
   document.addEventListener("keydown", (event) => {
     if (!lightbox || lightbox.hidden) return;
     if (event.key === "Escape") {
       closeLightbox();
-    } else if (event.key === "ArrowLeft") {
-      showLightboxStep(-1);
-    } else if (event.key === "ArrowRight") {
-      showLightboxStep(1);
     } else if (event.key === "Tab") {
-      const focusable = [lightboxClose, lightboxPrev, lightboxNext].filter(
-        (btn) => btn && !btn.hidden
-      );
-      if (focusable.length === 0) return;
       event.preventDefault();
-      const currentIndex = focusable.indexOf(document.activeElement);
-      const nextIndex = event.shiftKey
-        ? (currentIndex - 1 + focusable.length) % focusable.length
-        : (currentIndex + 1) % focusable.length;
-      focusable[nextIndex].focus();
+      if (lightboxClose) lightboxClose.focus();
     }
   });
 
@@ -505,6 +433,22 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       card.addEventListener("mouseleave", () => {
         card.style.transform = "";
+      });
+    });
+
+    // Magic UI Cursor Spotlight Tracking (--mx, --my)
+    const spotlightCards = document.querySelectorAll(
+      ".fish-card, .fresh-card, .value-card, .contact-card, .gallery-card"
+    );
+    spotlightCards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+        card.style.setProperty("--spot-opacity", "1");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--spot-opacity", "0");
       });
     });
   }
